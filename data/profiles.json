@@ -1,0 +1,22 @@
+[
+  {
+    "id": "profile_1776781281748_sngps7",
+    "name": "cristobal rosas",
+    "rut": "21276253-9",
+    "email": "cristobaldrosas@gmail.com",
+    "phone": "976034758",
+    "plate": "PJBG68",
+    "vehicleModel": "mahindra pick up",
+    "vehicleCategory": "pickup"
+  },
+  {
+    "id": "profile_1776781477428_ajlqkq",
+    "name": "sebastian gonzalez",
+    "rut": "21588107-5",
+    "email": "sagv2004@gmail.com",
+    "phone": "963480491",
+    "plate": "GZGT30",
+    "vehicleModel": "nissan sentra",
+    "vehicleCategory": "city"
+  }
+]

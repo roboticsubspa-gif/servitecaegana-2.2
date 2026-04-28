@@ -1,0 +1,32 @@
+[
+  {
+    "id": "svc_oil",
+    "name": "Cambio de aceite",
+    "description": "Servicio completo con revision de niveles y filtro de aceite."
+  },
+  {
+    "id": "svc_brakes",
+    "name": "Frenos",
+    "description": "Diagnostico y mantencion de pastillas, discos y liquido de freno."
+  },
+  {
+    "id": "svc_diag",
+    "name": "Diagnostico general",
+    "description": "Escaner y revision para detectar fallas mecanicas y electronicas."
+  },
+  {
+    "id": "service_1776707079298_np156f",
+    "name": "Distribuciones",
+    "description": "Se realiza todo tipo de distribuciones."
+  },
+  {
+    "id": "service_1776707148623_e1z0k8",
+    "name": "Embrague",
+    "description": "Cambio de embrague todas las marcas"
+  },
+  {
+    "id": "service_1776707180023_km8wu1",
+    "name": "Carwash",
+    "description": "Servicios de lavado."
+  }
+]

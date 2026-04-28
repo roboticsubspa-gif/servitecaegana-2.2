@@ -1,0 +1,34 @@
+{
+  "prices": {
+    "svc_oil": {
+      "city": 40000,
+      "suv": 40000,
+      "pickup": 90000
+    },
+    "svc_brakes": {
+      "city": 20000,
+      "suv": 20000,
+      "pickup": 20000
+    },
+    "svc_diag": {
+      "city": 25000,
+      "suv": 25000,
+      "pickup": 25000
+    },
+    "service_1776707079298_np156f": {
+      "city": 90000,
+      "suv": 110000,
+      "pickup": 130000
+    },
+    "service_1776707148623_e1z0k8": {
+      "city": 100000,
+      "suv": 120000,
+      "pickup": 150000
+    },
+    "service_1776707180023_km8wu1": {
+      "city": 15000,
+      "suv": 20000,
+      "pickup": 30000
+    }
+  }
+}

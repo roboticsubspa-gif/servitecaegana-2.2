@@ -1,0 +1,76 @@
+# Publica en GitHub Pages solo lo necesario (HTML/CSS/JS). La API Node debe estar en otro host (p. ej. Render).
+#
+# Pasos en GitHub:
+# 1) Settings → Pages → Build and deployment → Source: "GitHub Actions"
+# 2) Settings → Secrets and variables → Actions → tab "Variables" → New repository variable:
+#    Nombre: PUBLIC_API_BASE
+#    Valor:  https://TU-SERVICIO.onrender.com/api   (sin barra final; misma URL que usa el navegador para /api)
+# 3) Haga push a main (o ejecute el workflow manualmente en Actions).
+
+name: Publicar GitHub Pages
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Armar sitio estático e inyectar URL de la API
+        env:
+          PUBLIC_API_BASE: ${{ vars.PUBLIC_API_BASE }}
+        run: |
+          set -e
+          mkdir -p _site
+          for f in index.html reservas.html servicios.html styles.css script.js; do
+            test -f "$f" && cp "$f" _site/
+          done
+          if [ -d assets ]; then cp -r assets _site/; fi
+          node <<'NODE'
+          const fs = require("fs");
+          const base = String(process.env.PUBLIC_API_BASE || "")
+            .trim()
+            .replace(/\/+$/, "");
+          const payload = {
+            info:
+              "Generado por GitHub Actions. Variable del repositorio: PUBLIC_API_BASE (Settings → Secrets and variables → Actions → Variables).",
+            apiBase: base
+          };
+          fs.writeFileSync("_site/api-site-config.json", JSON.stringify(payload, null, 2));
+          NODE
+          : > _site/.nojekyll
+
+      - name: Aviso si falta PUBLIC_API_BASE
+        env:
+          PUBLIC_API_BASE: ${{ vars.PUBLIC_API_BASE }}
+        run: |
+          if [ -z "${PUBLIC_API_BASE:-}" ]; then
+            echo "::notice title=API en producción::Defina la variable del repositorio PUBLIC_API_BASE (Settings → Actions → Variables) con la URL del backend Node, ej. https://mi-app.onrender.com/api"
+          fi
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

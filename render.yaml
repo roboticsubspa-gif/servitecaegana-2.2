@@ -1,0 +1,45 @@
+# Blueprint Render: https://render.com/docs/blueprint-spec
+# Conecta el repo en Render → New Blueprint Instance (o crea un Web Service manual con los mismos comandos).
+#
+# Si publica la web en GitHub Pages: defina la variable del repositorio PUBLIC_API_BASE con la URL de ESTE servicio (p. ej. https://serviteca-web.onrender.com/api).
+# El workflow .github/workflows/github-pages.yml inyecta esa URL al publicar (no hace falta editar api-site-config.json a mano en cada push).
+services:
+  - type: web
+    name: serviteca-web
+    runtime: node
+    region: oregon
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/public-config
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_SECURE
+        value: "false"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: SMTP_FROM
+        sync: false
+      - key: OWNER_WHATSAPP
+        sync: false
+      # Solo si ejecutas migraciones desde tu máquina o un job; el servidor en vivo usa Supabase API.
+      - key: DATABASE_URL
+        sync: false
+      # Imágenes en la nube (Storage): valor que imprime `npm run upload:assets` tras SQL 002_storage_site_assets.sql
+      - key: SUPABASE_PUBLIC_ASSETS_URL
+        sync: false

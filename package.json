@@ -1,0 +1,25 @@
+{
+  "name": "serviteca-web",
+  "version": "1.0.0",
+  "description": "Web y API para serviteca con reservas y notificaciones",
+  "engines": {
+    "node": "20.x"
+  },
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "db:schema": "node scripts/apply-schema-pg.js",
+    "migrate:supabase": "node scripts/migrate-json-to-supabase.js",
+    "migrate:db": "npm run db:schema && npm run migrate:supabase",
+    "upload:assets": "node scripts/upload-assets-to-supabase-storage.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "multer": "^1.4.5-lts.1",
+    "nodemailer": "^6.9.14",
+    "pg": "^8.13.1"
+  }
+}

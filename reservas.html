@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta name="google-site-verification" content="zI7BCF-zwPJ1bkZqulYQNR7K5Y34V14-ov7l6nb-JF0">
+  <title>Agenda — Egaña Automotriz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero hero--compact">
+    <nav class="top-nav" aria-label="Navegación principal">
+      <div class="top-nav-head">
+        <a href="index.html" class="brand brand--ea-mark" aria-label="Egaña Automotriz — Inicio">
+          <img class="brand-ea-mark" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQoO9kvULPTw3uLlRBM0c8LI3EXronn_x6sDQ&amp;s" width="256" height="256" alt="Egaña Automotriz" decoding="async" referrerpolicy="no-referrer">
+        </a>
+        <button type="button" class="nav-menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Abrir menú">
+          <span class="nav-menu-toggle-bars" aria-hidden="true">
+            <span class="nav-menu-bar"></span>
+            <span class="nav-menu-bar"></span>
+            <span class="nav-menu-bar"></span>
+          </span>
+        </button>
+      </div>
+      <ul id="primary-nav" class="nav-links">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="servicios.html">Servicios</a></li>
+        <li><a href="reservas.html">Agenda</a></li>
+        <li><a href="index.html#guia-rapida">Guía</a></li>
+        <li><a href="https://www.instagram.com/servitecaegana/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+        <li><a href="https://ventas.egana.cl" target="_blank" rel="noopener noreferrer">Vehículos</a></li>
+        <li id="admin-nav-item" class="hidden"><a href="#admin">Gestión</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+        <li><button id="admin-access-btn" type="button" class="btn nav-login-btn">Acceso clientes / operación</button></li>
+      </ul>
+    </nav>
+    <div class="page-title-block">
+      <p class="hero-eyebrow">Reservas</p>
+      <h1>Agenda tu hora</h1>
+      <p class="hero-lead">Seleccione perfil, servicio y un horario disponible. Solo se exhiben fechas desde el día en curso; los cupos reservados o ya transcurridos no se muestran.</p>
+    </div>
+  </header>
+
+  <main>
+    <section id="agenda" class="section section--alt">
+      <div id="agenda-auth-actions" class="booking-form hidden">
+        <p class="section-intro">Para agendar, deberá iniciar sesión o registrar un perfil de cliente.</p>
+        <div class="social-links">
+          <button id="agenda-login-btn" type="button" class="btn primary">Acceder</button>
+          <button id="agenda-create-profile-btn" type="button" class="btn secondary">Registrar perfil</button>
+        </div>
+      </div>
+
+      <form id="booking-form" class="booking-form" novalidate>
+        <div id="booking-profile-field" class="field">
+          <label for="profile-id">Perfil</label>
+          <select id="profile-id" name="profileId" required>
+            <option value="">Registre primero un perfil</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="service">Servicio</label>
+          <select id="service" name="service" required>
+            <option value="">Seleccione un servicio</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="date">Fecha</label>
+          <input id="date" name="date" type="date" required>
+        </div>
+        <div class="field">
+          <label for="time">Horario disponible</label>
+          <select id="time" name="time" required>
+            <option value="">Seleccione primero la fecha</option>
+          </select>
+        </div>
+        <button type="submit" class="btn primary">Confirmar reserva</button>
+        <p id="booking-message" class="booking-message" aria-live="polite"></p>
+        <div id="booking-notify-links" class="notify-links hidden" aria-label="Enlaces de respaldo para avisos"></div>
+      </form>
+    </section>
+
+    <section id="admin" class="section hidden">
+      <h2>Gestión de agenda y reservas</h2>
+      <p class="section-intro">Administración de precios, plantilla de horarios y reservas; edición o liberación de turnos según corresponda.</p>
+      <p id="admin-login-message" class="booking-message" aria-live="polite"></p>
+      <div id="admin-panel" class="admin-panel hidden">
+        <div class="admin-actions">
+          <button id="admin-logout" type="button" class="btn secondary">Cerrar sesión</button>
+        </div>
+
+        <h3>Precios por tipo de vehículo</h3>
+        <p class="section-intro">Montos en pesos chilenos por servicio y categoría de vehículo. Valor 0: consultar en catálogo.</p>
+        <div id="vehicle-pricing-admin"></div>
+
+        <h3>Franjas horarias (plantilla)</h3>
+        <p class="section-intro">Plantilla de bloques disponibles para la agenda pública. Los cupos ya reservados no se exhiben al cliente.</p>
+        <form id="slot-form" class="booking-form slot-form">
+          <div class="field">
+            <label for="new-slot">Agregar horario (HH:MM)</label>
+            <input id="new-slot" name="slot" type="time" required>
+          </div>
+          <button type="submit" class="btn primary">Agregar horario</button>
+          <p id="slot-message" class="booking-message" aria-live="polite"></p>
+        </form>
+
+        <div class="schedule-scroll">
+          <table class="excel-table" aria-label="Franjas configuradas">
+            <thead>
+              <tr>
+                <th>Hora</th>
+                <th>Acción</th>
+              </tr>
+            </thead>
+            <tbody id="slots-list"></tbody>
+          </table>
+        </div>
+
+        <h3>Ocupación semanal (vista planilla)</h3>
+        <p class="section-intro">Filas: horas del día. Columnas: días de la semana. Las celdas resaltadas corresponden a cupos ya reservados.</p>
+        <div class="field">
+          <label for="admin-week-start">Semana desde</label>
+          <input type="date" id="admin-week-start">
+        </div>
+        <div id="admin-schedule-wrap" class="schedule-scroll"></div>
+
+        <h3>Reservas registradas</h3>
+        <div id="admin-bookings-wrap" class="schedule-scroll"></div>
+
+        <h3>Perfiles creados</h3>
+        <div class="schedule-scroll">
+          <table class="excel-table" aria-label="Perfiles">
+            <thead>
+              <tr>
+                <th>Nombre</th>
+                <th>RUT</th>
+                <th>Correo</th>
+                <th>Teléfono</th>
+                <th>Patente</th>
+                <th>Vehículo</th>
+                <th>Tipo</th>
+                <th>Acción</th>
+              </tr>
+            </thead>
+            <tbody id="profiles-list"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto" class="section section--contact">
+      <h2>Contacto</h2>
+      <p class="section-intro">Canales oficiales para taller, ventas y comunicación institucional.</p>
+      <div class="contact-grid">
+        <article class="card contact-card">
+          <h3>Taller y agenda</h3>
+          <p class="contact-phone"><a href="tel:+56976034758">+56 9 7603 4758</a></p>
+          <p class="contact-note">Mantención, reservas y coordinación de visitas.</p>
+          <a class="btn primary" id="whatsapp-link" href="#" target="_blank" rel="noopener noreferrer">WhatsApp taller</a>
+        </article>
+        <article class="card contact-card">
+          <h3>Venta de vehículos</h3>
+          <p class="contact-phone"><a href="tel:+56976466414">+56 9 7646 6414</a></p>
+          <p class="contact-note">Portal: <a href="https://ventas.egana.cl" target="_blank" rel="noopener noreferrer">ventas.egana.cl</a></p>
+          <a class="btn primary" id="whatsapp-ventas-link" href="#" target="_blank" rel="noopener noreferrer">WhatsApp ventas</a>
+          <a class="btn secondary btn-stack" href="https://ventas.egana.cl" target="_blank" rel="noopener noreferrer">Abrir ventas.egana.cl</a>
+        </article>
+        <article class="card contact-card">
+          <h3>Instagram</h3>
+          <p class="contact-note">Contenido oficial del taller.</p>
+          <a class="btn secondary" id="instagram-link" href="https://www.instagram.com/servitecaegana/" target="_blank" rel="noopener noreferrer">@servitecaegana</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div>
+        <strong>Egaña Automotriz</strong>
+        <p>Mantención y reservas en línea con el estándar de confianza que merece el cuidado de su vehículo.</p>
+      </div>
+      <nav class="site-footer-links" aria-label="Pie de página">
+        <a href="reservas.html">Agenda</a>
+        <a href="servicios.html">Servicios</a>
+        <a href="https://ventas.egana.cl" target="_blank" rel="noopener noreferrer">Venta de vehículos</a>
+        <a href="index.html#contacto">Contacto</a>
+      </nav>
+    </div>
+    <p class="site-footer-copy">© 2026 Egaña Automotriz</p>
+  </footer>
+
+  <aside id="admin-login-modal" class="modal hidden" aria-hidden="true">
+    <div class="modal-card">
+      <h3>Acceso al sistema</h3>
+      <p>Acceso reservado a clientes registrados y a personal del taller con credenciales asignadas.</p>
+      <p id="auth-modal-message" class="booking-message" aria-live="polite"></p>
+      <form id="admin-login-form" class="booking-form">
+        <div class="field">
+          <label for="admin-email">Correo</label>
+          <input id="admin-email" name="email" type="email" required>
+        </div>
+        <div class="field">
+          <label for="admin-password">Clave</label>
+          <input id="admin-password" name="password" type="password" required>
+        </div>
+        <button type="submit" class="btn primary">Ingresar</button>
+      </form>
+      <p class="section-intro">Clientes: utilice el correo registrado y el RUT (con guión, sin puntos) como clave de acceso.</p>
+      <button id="open-register-modal" type="button" class="btn primary">Registrar perfil</button>
+      <button id="admin-login-cancel" type="button" class="btn secondary">Cancelar</button>
+    </div>
+  </aside>
+
+  <aside id="register-modal" class="modal hidden" aria-hidden="true">
+    <div class="modal-card">
+      <h3>Registrar perfil</h3>
+      <p>Complete sus datos para habilitar la reserva de horas en el sistema.</p>
+      <form id="profile-form" class="booking-form">
+        <div class="field">
+          <label for="profile-name">Nombre completo</label>
+          <input id="profile-name" name="name" type="text" required>
+        </div>
+        <div class="field">
+          <label for="profile-rut">RUT</label>
+          <input id="profile-rut" name="rut" type="text" placeholder="12.345.678-9" required>
+        </div>
+        <div class="field">
+          <label for="profile-email">Correo</label>
+          <input id="profile-email" name="email" type="email" required>
+        </div>
+        <div class="field">
+          <label for="profile-phone">Número de teléfono</label>
+          <input id="profile-phone" name="phone" type="tel" required>
+        </div>
+        <div class="field">
+          <label for="profile-plate">Patente</label>
+          <input id="profile-plate" name="plate" type="text" placeholder="ABCD12" required>
+        </div>
+        <div class="field">
+          <label for="profile-model">Modelo de vehículo</label>
+          <input id="profile-model" name="vehicleModel" type="text" required>
+        </div>
+        <div class="field">
+          <label for="profile-vehicle-category">Tipo de vehículo</label>
+          <select id="profile-vehicle-category" name="vehicleCategory" required>
+            <option value="city">Auto ciudad</option>
+            <option value="suv">SUV</option>
+            <option value="pickup">Camioneta / pick up</option>
+          </select>
+        </div>
+        <button type="submit" class="btn primary">Guardar perfil</button>
+        <p id="profile-message" class="booking-message" aria-live="polite"></p>
+      </form>
+      <button id="register-modal-cancel" type="button" class="btn secondary">Cerrar</button>
+    </div>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>

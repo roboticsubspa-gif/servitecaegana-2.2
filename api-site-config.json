@@ -1,0 +1,4 @@
+{
+  "info": "Si la web está en GitHub Pages y la API en Render (u otro servidor), ponga aquí la URL absoluta de la API, por ejemplo https://serviteca-web.onrender.com/api. Déjelo vacío si la misma web sirve la API (localhost o un solo despliegue Node).",
+  "apiBase": ""
+}
